@@ -1742,10 +1742,10 @@ this.importFichier = function () {
 		}
 
 		maCarte.on("browser-print-start", function(e){
-			// [cd30] Vue courante : carte imprimée décalée de 10px vers la droite. Différé car le
+			// [cd30] Vue courante : carte imprimée décalée de 40px vers la gauche. Différé car le
 			// plugin recentre la carte (setView) juste après cet événement.
 			if (maCarte.getContainer().classList.contains("leaflet-browser-print--landscape")) {
-				setTimeout(function() { e.printMap.panBy([-10, 0], { animate: false }); }, 150);
+				setTimeout(function() { e.printMap.panBy([40, 0], { animate: false }); }, 150);
 			}
 			// [cd30] Auto Gard : carte imprimée descendue de 5px. Différé car le plugin
 			// refait un fitBounds juste après cet événement (mode auto : InvalidateBounds).
