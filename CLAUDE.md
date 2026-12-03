@@ -143,6 +143,13 @@ Plusieurs cartes pèsent 8 à 10 Mo (GeoJSON embarqué). **Ne jamais les déplac
 ni les renommer depuis l'interface web de GitHub** : elle tronque leur contenu
 sans prévenir. Passer par git en local.
 
+## Publication sur main
+
+`.claude/settings.json` autorise `git push origin HEAD:main` et la fusion
+des pull requests sans invite de permission. **Toujours demander
+l'accord de l'utilisateur avant** de pousser sur `main` ou de fusionner
+une pull request.
+
 ## Langue
 
 Commentaires, noms de variables et messages de commit en français.
