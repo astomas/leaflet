@@ -1920,10 +1920,10 @@ this.importFichier = function () {
 		}		
 		
 		maCarte.on("browser-print-start", function(e){
-			// [cd30] Vue courante : carte imprimée décalée de 10px vers la droite. Différé car le
+			// [cd30] Vue courante : carte imprimée décalée de 40px vers la gauche. Différé car le
 			// plugin recentre la carte (setView) juste après cet événement.
 			if (maCarte.getContainer().classList.contains("leaflet-browser-print--landscape")) {
-				setTimeout(function() { e.printMap.panBy([-10, 0], { animate: false }); }, 150);
+				setTimeout(function() { e.printMap.panBy([40, 0], { animate: false }); }, 150);
 			}
 			L.control.scale({
 			position: "bottomleft",
