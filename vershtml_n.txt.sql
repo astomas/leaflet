@@ -1,8 +1,8 @@
-﻿-- FUNCTION: f.vershtml_n(text[], text, text, boolean, text, text)
+-- FUNCTION: f.vershtml_n_new(text[], text, text, boolean, text, text)
 
--- DROP FUNCTION IF EXISTS f.vershtml_n(text[], text, text, boolean, text, text);
+-- DROP FUNCTION IF EXISTS f.vershtml_n_new(text[], text, text, boolean, text, text);
 
-CREATE OR REPLACE FUNCTION f.vershtml_n(
+CREATE OR REPLACE FUNCTION f.vershtml_n_new(
 	_nom_vue text[],
 	_caseacocher text DEFAULT '0'::text,
 	_titre text DEFAULT 'Carte DGAML'::text,
@@ -30,8 +30,11 @@ partieDébut character varying :=
 	<link rel="stylesheet" href="/Ressources/API_JS/modern UI/leaflet.css" />
 	<script src="/Ressources/API_JS/librairies_cd30/leaflet.js"></script>
 
-	<link rel="stylesheet" href="/Ressources/API_JS/modern UI/modern-ui-si3p0.css" />
-	<script src="/Ressources/API_JS/modern UI/modern-dock.js"></script>	
+	<!-- <link rel="stylesheet" href="/Ressources/API_JS/modern UI/modern-ui-si3p0.css" /> -->
+	<!-- <script src="/Ressources/API_JS/modern UI/modern-dock.js"></script>	 -->
+	
+	<link rel="stylesheet" href="./nouvelle-ui-claude.css" />
+	<script src="./modern-dock-claude.js"></script>	
 	
 	<title id="ti">Carte Leaflet</title>
 	<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
@@ -48,8 +51,8 @@ partieDébut character varying :=
 	<!-- Widget vigilance météo -->
 	<link rel="stylesheet" href="/Ressources/API_JS/modern UI/widget-meteo.css">
 	<!-- force recharge cache du js -->
-	<!-- <script>document.write(''<script src="/Ressources/API_JS/modern UI/widget-meteo-crues.js?v='' + Date.now() + ''"><\/script>'');</script > -->
-	<script src="/Ressources/API_JS/modern UI/widget-meteo-crues.js"></script>
+	<script>document.write(''<script src="/Ressources/API_JS/modern UI/widget-meteo-api.js?v='' + Date.now() + ''"><\/script>'');</script> 
+	<!-- <script src="/Ressources/API_JS/modern UI/widget-meteo-api.js"></script> -->
 
 	<!-- Impression carte -->
 	<script src="/Ressources/API_JS/modern UI/leaflet.browser.print.js"></script>
@@ -1021,7 +1024,7 @@ function CarteLeaflet(conteneurId) {
 	this.dessinerCarte = function () {	
 	
 		this.conteneurId = conteneurId;
-		this.coordCarte = [43.96, 4.28];		
+		this.coordCarte = [43.96, 4.13];		
 		this.zoomInitial = 9.6;
 		
 		maPosition = L.Permalink.getMapLocation();
@@ -1034,13 +1037,13 @@ function CarteLeaflet(conteneurId) {
 		}
 		if (!valeurTitre1.endsWith("3D")) {this.zoomSnap = 0.1;} else {this.zoomSnap = 1;}	
 
-		if (valeurTitre1.endsWith("UT d&#39;Alès") || valeurTitre1.startsWith("UT Alès")) {	
-			this.coordCarte = [44.02, 3.9488];
-			this.zoomInitial = 10.8;
+		if (valeurTitre1.endsWith("Alès") || valeurTitre1.startsWith("UT Alès")) {	
+			this.coordCarte = [44.03, 4];
+			this.zoomInitial = 10.65;
 		} 
 		else if (valeurTitre1.endsWith("UT de Bagnols") || valeurTitre1.startsWith("UT Bagnols-sur-Cèze")) {	
-			this.coordCarte = [44.05,4.4785];
-			this.zoomInitial = 10.8;
+			this.coordCarte = [44.08,4.55];
+			this.zoomInitial = 10.6;
 		} 
 		else if (valeurTitre1.endsWith("UT de Bessèges") || valeurTitre1.startsWith("UT Bessèges")) {
 			this.coordCarte = [44.2333,4.2607];
@@ -1051,8 +1054,8 @@ function CarteLeaflet(conteneurId) {
 			this.zoomInitial = 10.8;
 		} 
 		else if (valeurTitre1.endsWith("UT de Vauvert") || valeurTitre1.startsWith("UT Vauvert")) {
-			this.coordCarte = [43.69,4.2698];
-			this.zoomInitial = 10.8;
+			this.coordCarte = [43.7,4.38];
+			this.zoomInitial = 10.65;
 		}  
 		
 		const fondParDefaut = window.location.href.includes(''Graflex'') ? groupeOrthoRoad : cartoDB;
@@ -1144,7 +1147,7 @@ function CarteLeaflet(conteneurId) {
 		
 		// copyright
 		var copyright = L.control.attribution({position:"bottomleft"});
-		copyright.setPrefix(false).addAttribution("<a href=''https://intranet.gard.fr/fr/organigramme/organigramme-presidente-fr/organigramme-direction-generale-des-services-fr/organigramme-dgs-direction-fr/organigramme-dga-mobilites-et-logistique-fr/organigramme-dmr-direction-de-la-mobilite-et-des-routes-fr/organigramme-dgaml-dapp-pole-systemes-d-information-fr.html'' target=''_blank''>Pôle des Systèmes d''Information (DGaML - DMR)</a>");
+		copyright.setPrefix(false).addAttribution("<a href=''https://intranet.gard.fr/fr/organigramme/organigramme-presidente-fr/organigramme-direction-generale-des-services-fr/organigramme-dgs-direction-fr/organigramme-dga-mobilites-et-logistique-fr/organigramme-dmr-direction-de-la-mobilite-et-des-routes-fr/organigramme-dgaml-dapp-pole-systemes-d-information-fr.html'' target=''_blank''>Pôle Systèmes d''Information (DGaML - DMR)</a>");
 		copyright.addTo(maCarte);
 		
 		// Echelle 
@@ -1228,7 +1231,7 @@ function CarteLeaflet(conteneurId) {
 		
 			//console.log("tabNettoyé : " , tabNettoyé);
 		
-			var tabCtrlLegendeObj = [];
+			tabCtrlLegendeObj = [];
 			for (i=0; i < tabNettoyé.length; i++) {
 				tabCtrlLegendeObj.push({
 					label: tabNettoyé[i][1],
@@ -1306,7 +1309,7 @@ function CarteLeaflet(conteneurId) {
 			// legende sur 2 col si nbr elts legende > 27. Répartition egale entre 2 col gérée dans plugin legend.js
 			var nbrColonnes = (tabCtrlLegendeObj.length > 27) ? 2 : 1;
 			blocLegende = L.control.Legend({title: null, position: "bottomright", opacity: 0.9, column: nbrColonnes, legends: tabCtrlLegendeObj});
-			blocLegende.addTo(maCarte);	
+			//blocLegende.addTo(maCarte);	
 			if (nbrColonnes === 2) {
 				var containerLeg = maCarte.getContainer().querySelector(''.leaflet-legend-contents'');
 				if (containerLeg) containerLeg.classList.add(''deux-colonnes'');
@@ -1653,16 +1656,25 @@ function CarteLeaflet(conteneurId) {
     }
 	
 this.rechercherLieu = function() {		
-		var ctrlRechLieu = L.geoportalControl.SearchEngine({
-			position: "topleft",
-			collapsed: true,
-			displayAdvancedSearch: false,
-			displayMarker: true,
-			markerStyle: "blue",
-			zoomTo: 17,
-			placeholder: "Rechercher un lieu..."
-		});
-		maCarte.addControl(ctrlRechLieu);
+	var ctrlRechLieu = L.geoportalControl.SearchEngine({
+		position: "topleft",
+		collapsed: true,
+		displayAdvancedSearch: false,
+		displayMarker: true,
+		markerStyle: "blue",
+		zoomTo: 17,
+		placeholder: "Rechercher un lieu...",
+		autocompleteOptions: {
+			triggerGeocode: true,
+			triggerDelay: 300,
+			serviceOptions: {
+				filterOptions: {
+					territory: ["30", "34", "48", "07", "84", "13"]
+				}
+			}
+		}
+	});
+	maCarte.addControl(ctrlRechLieu);
 }
 
 this.widgetMeteo = function() {
@@ -1920,39 +1932,52 @@ this.importFichier = function () {
 		}		
 		
 		maCarte.on("browser-print-start", function(e){
-			// [cd30] Vue courante : carte imprimée décalée de 40px vers la gauche. Différé car le
-			// plugin recentre la carte (setView) juste après cet événement.
+			// ajout du ctrl scale au print
+			L.control.scale({position: "bottomleft", imperial: false}).addTo(e.printMap);
+
+			//decalage carte a gauche pr print defaut
 			if (maCarte.getContainer().classList.contains("leaflet-browser-print--landscape")) {
-				setTimeout(function() { e.printMap.panBy([40, 0], { animate: false }); }, 150);
+				setTimeout(function() {e.printMap.panBy([40, 0], { animate: false }); }, 150);
 			}
-			L.control.scale({
-			position: "bottomleft",
-			imperial: false
-			}).addTo(e.printMap); 
-
-			if (presenceLegende) {
-			blocLegende.addTo(e.printMap);
 			
-				// applique la mise en 2 colonnes sur la légende d''impression
-				if (blocLegende.options.column === 2) {
-					var contenuLegPrint = blocLegende.getContainer().querySelector(''.leaflet-legend-contents'');
-					if (contenuLegPrint) contenuLegPrint.classList.add(''deux-colonnes'');
-					requestAnimationFrame(function() {
-						ajusterLargeurColonnesLegende(e.printMap.getContainer());
-					});
-				}
+			//decalage carte a gauche pr print Auto Gard
+			if (maCarte.getContainer().classList.contains("leaflet-browser-print--auto")) {
+				setTimeout(function() {e.printMap.panBy([60, 0], { animate: false }); }, 150);
+			}
+			
+			if (presenceLegende) {
 
-			// ajuster legende et centrage avant print selon hauteur 	
+				//sync état sidebar et print bloc legende
+				var legendesAffichees = tabCtrlLegendeObj.filter(function(leg) { return !leg.layers || maCarte.hasLayer(leg.layers); })
+					.map(function(leg) { return Object.assign({}, leg, { inactive: false }); });
+				blocLegende = L.control.Legend(Object.assign({}, blocLegende.options, {
+					legends: legendesAffichees,
+					column: (legendesAffichees.length > 27) ? 2 : 1	
+				}));
+				// aucune entrée affichée : pas de bloc légende vide sur la feuille
+				if (!legendesAffichees.length) blocLegende.getContainer().style.display = "none";
+			
+				blocLegende.addTo(e.printMap);
+				var conteneurLegReduit = blocLegende.getContainer();
+				conteneurLegReduit.style.transform = "scale(0.8)";
+				conteneurLegReduit.style.transformOrigin = "bottom right";
+			
+			// applique la mise en 2 colonnes sur la légende d''impression
+			if (blocLegende.options.column === 2) {
+				var contenuLegPrint = blocLegende.getContainer().querySelector(''.leaflet-legend-contents'');
+				if (contenuLegPrint) contenuLegPrint.classList.add(''deux-colonnes'');
+				requestAnimationFrame(function() {
+					ajusterLargeurColonnesLegende(e.printMap.getContainer());
+				});
+			}
+
+			// ajuster legende et centrage avant print selon hauteur 400px 	
 			setTimeout(function() {
 				const conteneurLegende = blocLegende.getContainer();
 				const hauteurLegende = conteneurLegende.offsetHeight;
 					if (hauteurLegende < 400) {
-						// [cd30] petite légende : bloc réduit de 20 % à l''impression, ancré en bas à droite
-						conteneurLegende.style.transform = "scale(0.8)";
-						conteneurLegende.style.transformOrigin = "bottom right";
 						return;
 					}
-					// si hauteur trop grande on diminue et décale
 					else {
 						// sauvegarde état original avant modification
 						sauvegarderStyleLegende(conteneurLegende);
@@ -1967,7 +1992,7 @@ this.importFichier = function () {
 						
 						// dezoom et decalage carte a gauche
 						e.printMap.setZoom(e.printMap.getZoom() - 0.1, { animate: false });
-						e.printMap.panBy([70, 16], { animate: false });	
+						e.printMap.panBy([40, 1], { animate: false });	
 					}
 				}, 100);
 			}	
@@ -1978,13 +2003,12 @@ this.importFichier = function () {
         		// remet la légende comme avant impression
         		restaurerStyleLegende();
 			 	var blocLegendeElement = blocLegende.getContainer();
-				// [cd30] taille d''origine rétablie (impression terminée ou annulée)
 				blocLegendeElement.style.removeProperty("transform");
 				blocLegendeElement.style.removeProperty("transform-origin");
 				blocLegendeElement.style.marginTop = ''12px'';
 				blocLegendeElement.style.paddingBottom = ''0'';
 				blocLegende.remove();
-				blocLegende.addTo(maCarte);
+				//blocLegende.addTo(maCarte);
 				conteneurStreetView.remove();
 				conteneurStreetView.addTo(maCarte);
 			}	
@@ -2653,7 +2677,7 @@ function main() {
 		
 </script> 
 <!-- export couches - dev CD30 -->
-<script src="/Ressources/API_JS/modern UI/export-couches.js"></script>
+<script src="/Ressources/API_JS/modern UI/export-couches-2.js"></script>
 <!-- génération shapes zippés -->
 <script src="/Ressources/API_JS/librairies_cd30/shpwrite.js"></script>
 <script src="/Ressources/API_JS/librairies_cd30/jszip.min.js"></script> 
@@ -2664,12 +2688,12 @@ return partieDébut || versgeojson_n (_nom_vue) || partieCodeJS;
 end;
 $BODY$;
 
-ALTER FUNCTION f.vershtml_n(text[], text, text, boolean, text, text)
+ALTER FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text)
     OWNER TO maitrejedi;
 
-GRANT EXECUTE ON FUNCTION f.vershtml_n(text[], text, text, boolean, text, text) TO PUBLIC;
+GRANT EXECUTE ON FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text) TO PUBLIC;
 
-GRANT EXECUTE ON FUNCTION f.vershtml_n(text[], text, text, boolean, text, text) TO maitrejedi;
+GRANT EXECUTE ON FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text) TO maitrejedi;
 
-GRANT EXECUTE ON FUNCTION f.vershtml_n(text[], text, text, boolean, text, text) TO padawan;
+GRANT EXECUTE ON FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text) TO padawan;
 
