@@ -1881,6 +1881,19 @@ this.importFichier = function () {
 				setTimeout(function() { e.printMap.panBy([0, -5], { animate: false }); }, 150);
 			}
 			if (presenceLegende) {
+				// [cd30] Légende d'impression reconstruite à chaque impression avec les seules entrées
+				// affichées sur la carte. blocLegende n'est jamais affiché à l'écran : ses entrées ne
+				// suivent pas les couches et éléments éteints dans la barre latérale.
+				if (!window.legendesImpressionCompletes) window.legendesImpressionCompletes = blocLegende.options.legends;
+				var legendesAffichees = window.legendesImpressionCompletes
+					.filter(function(leg) { return !leg.layers || maCarte.hasLayer(leg.layers); })
+					.map(function(leg) { return Object.assign({}, leg, { inactive: false }); });
+				blocLegende = L.control.Legend(Object.assign({}, blocLegende.options, {
+					legends: legendesAffichees,
+					column: (legendesAffichees.length > 27) ? 2 : 1	// même règle qu'à l'ouverture
+				}));
+				// aucune entrée affichée : pas de bloc légende vide sur la feuille
+				if (!legendesAffichees.length) blocLegende.getContainer().style.display = "none";
 				blocLegende.addTo(e.printMap);
 				if (blocLegende.options.column === 2) {
 					var containerPrint = e.printMap.getContainer().querySelector('.leaflet-legend-contents');
