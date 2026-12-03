@@ -1742,6 +1742,11 @@ this.importFichier = function () {
 		}
 
 		maCarte.on("browser-print-start", function(e){
+			// [cd30] Vue courante : carte imprimée décalée de 10px vers la droite. Différé car le
+			// plugin recentre la carte (setView) juste après cet événement.
+			if (maCarte.getContainer().classList.contains("leaflet-browser-print--landscape")) {
+				setTimeout(function() { e.printMap.panBy([-10, 0], { animate: false }); }, 150);
+			}
 			// [cd30] Auto Gard : carte imprimée descendue de 5px. Différé car le plugin
 			// refait un fitBounds juste après cet événement (mode auto : InvalidateBounds).
 			if (maCarte.getContainer().classList.contains("leaflet-browser-print--auto")) {
@@ -1763,6 +1768,9 @@ this.importFichier = function () {
 				const hauteurLegende = conteneurLegende.offsetHeight;
 
 				if (hauteurLegende < 400) {
+					// [cd30] petite légende : bloc réduit de 20 % à l'impression, ancré en bas à droite
+					conteneurLegende.style.transform = "scale(0.8)";
+					conteneurLegende.style.transformOrigin = "bottom right";
 					return;
 				}
 				else {
@@ -1787,6 +1795,9 @@ this.importFichier = function () {
 			if (presenceLegende) {
 				restaurerStyleLegende();
 				var blocLegendeElement = blocLegende.getContainer();
+				// [cd30] taille d'origine rétablie (impression terminée ou annulée)
+				blocLegendeElement.style.removeProperty("transform");
+				blocLegendeElement.style.removeProperty("transform-origin");
 				blocLegendeElement.style.marginTop = '12px';
 				blocLegendeElement.style.paddingBottom = '0';
 				blocLegende.remove();
