@@ -1940,9 +1940,12 @@ this.importFichier = function () {
 				setTimeout(function() {e.printMap.panBy([40, 0], { animate: false }); }, 150);
 			}
 			
-			//decalage carte a gauche pr print Auto Gard
+			//decalage a gauche et dezoom pr print Auto Gard
 			if (maCarte.getContainer().classList.contains("leaflet-browser-print--auto")) {
-				setTimeout(function() {e.printMap.panBy([60, 0], { animate: false }); }, 150);
+				setTimeout(function() {
+					e.printMap.setZoom(e.printMap.getZoom() - 0.15, { animate: false });
+					e.printMap.panBy([60, 0], { animate: false }); 
+				}, 150);
 			}
 			
 			if (presenceLegende) {
@@ -1958,42 +1961,43 @@ this.importFichier = function () {
 				if (!legendesAffichees.length) blocLegende.getContainer().style.display = "none";
 			
 				blocLegende.addTo(e.printMap);
+				
+				// diminution taille bloc legende au print
 				var conteneurLegReduit = blocLegende.getContainer();
 				conteneurLegReduit.style.transform = "scale(0.8)";
 				conteneurLegReduit.style.transformOrigin = "bottom right";
 			
-			// applique la mise en 2 colonnes sur la légende d''impression
-			if (blocLegende.options.column === 2) {
-				var contenuLegPrint = blocLegende.getContainer().querySelector(''.leaflet-legend-contents'');
-				if (contenuLegPrint) contenuLegPrint.classList.add(''deux-colonnes'');
-				requestAnimationFrame(function() {
-					ajusterLargeurColonnesLegende(e.printMap.getContainer());
-				});
-			}
-
-			// ajuster legende et centrage avant print selon hauteur 400px 	
-			setTimeout(function() {
-				const conteneurLegende = blocLegende.getContainer();
-				const hauteurLegende = conteneurLegende.offsetHeight;
-					if (hauteurLegende < 400) {
-						return;
-					}
-					else {
-						// sauvegarde état original avant modification
-						sauvegarderStyleLegende(conteneurLegende);
-						//diminution font size
-						const fontSize = 9;
-						conteneurLegende.style.fontSize = fontSize + "px";
-						conteneurLegende.style.lineHeight = "1.1";
-						conteneurLegende.querySelectorAll("*").forEach(function(elementLegende) {
-							elementLegende.style.fontSize = fontSize + "px";
-							elementLegende.style.lineHeight = "1.1";
-						});
-						
-						// dezoom et decalage carte a gauche
-						e.printMap.setZoom(e.printMap.getZoom() - 0.1, { animate: false });
-						e.printMap.panBy([40, 1], { animate: false });	
-					}
+				// applique la mise en 2 colonnes sur la légende d''impression
+				if (blocLegende.options.column === 2) {
+					var contenuLegPrint = blocLegende.getContainer().querySelector(''.leaflet-legend-contents'');
+					if (contenuLegPrint) contenuLegPrint.classList.add(''deux-colonnes'');
+					requestAnimationFrame(function() {
+						ajusterLargeurColonnesLegende(e.printMap.getContainer());
+					});
+				}
+	
+				// ajuster legende et centrage avant print si hauteur > 400px 	
+				setTimeout(function() {
+					const conteneurLegende = blocLegende.getContainer();
+					const hauteurLegende = conteneurLegende.offsetHeight;
+						if (hauteurLegende < 400) {
+							return;
+						}
+						else {
+							// sauvegarde état original avant modification
+							sauvegarderStyleLegende(conteneurLegende);
+							//diminution font size
+							const fontSize = 9;
+							conteneurLegende.style.fontSize = fontSize + "px";
+							conteneurLegende.style.lineHeight = "1.1";
+							conteneurLegende.querySelectorAll("*").forEach(function(elementLegende) {
+								elementLegende.style.fontSize = fontSize + "px";
+								elementLegende.style.lineHeight = "1.1";
+							});							
+							// dezoom et decalage carte a gauche
+							e.printMap.setZoom(e.printMap.getZoom() - 0.1, { animate: false });
+							e.printMap.panBy([40, 1], { animate: false });	
+						}
 				}, 100);
 			}	
 		});		
