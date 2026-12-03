@@ -1945,6 +1945,9 @@ this.importFichier = function () {
 			// ajuster legende et centrage avant print selon hauteur 	
 			setTimeout(function() {
 				const conteneurLegende = blocLegende.getContainer();
+				// [cd30] hauteur figée par le plugin (onAdd de leaflet.legend.js) annulée : refigée à chaque
+				// addTo (carte imprimée puis carte écran), elle grandit à chaque impression et laisse un vide en bas du bloc
+				conteneurLegende.querySelector(".leaflet-legend-contents").style.minHeight = "";
 				const hauteurLegende = conteneurLegende.offsetHeight;
 					if (hauteurLegende < 400) {
 						// [cd30] petite légende : bloc réduit de 20 % à l''impression, ancré en bas à droite
