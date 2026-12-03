@@ -1794,6 +1794,13 @@ this.importFichier = function () {
 			}
 			if (presenceLegende) {
 				blocLegende.addTo(e.printMap);
+				// [cd30] Bloc légende réduit de 25 % à l'impression. Ancré en bas à droite
+				// pour rester dans son coin. transform ne modifie pas les dimensions
+				// mesurées (offsetHeight/offsetWidth) : le test de hauteur ci-dessous et
+				// le calage des 2 colonnes restent valables.
+				var conteneurLegReduit = blocLegende.getContainer();
+				conteneurLegReduit.style.transform = "scale(0.75)";
+				conteneurLegReduit.style.transformOrigin = "bottom right";
 				// [sans-legende] applique la mise en 2 colonnes sur la légende d'impression
 				if (blocLegende.options.column === 2) {
 					var contenuLegPrint = blocLegende.getContainer().querySelector('.leaflet-legend-contents');
@@ -1839,6 +1846,11 @@ this.importFichier = function () {
         		// remet la légende comme avant impression
         		restaurerStyleLegende();
 			 	var blocLegendeElement = blocLegende.getContainer();
+				// [cd30] taille d'origine rétablie, que l'impression ait eu lieu ou ait été
+				// annulée (le plugin émet browser-print-end dans les deux cas). Après
+				// restaurerStyleLegende, qui peut avoir sauvegardé le style avec la réduction.
+				blocLegendeElement.style.removeProperty("transform");
+				blocLegendeElement.style.removeProperty("transform-origin");
 				blocLegendeElement.style.marginTop = '12px';
 				blocLegendeElement.style.paddingBottom = '0';
 				blocLegende.remove();
