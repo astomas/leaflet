@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(gh api -X PUT repos/astomas/leaflet/pulls/*/merge *)"
+      "Bash(gh api -X PUT repos/astomas/leaflet/pulls/*/merge *)",
+      "Bash(git push origin HEAD:main)"
     ]
   }
 }
