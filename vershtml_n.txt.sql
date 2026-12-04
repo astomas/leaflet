@@ -1937,7 +1937,7 @@ this.importFichier = function () {
 
 			//decalage carte a gauche pr print defaut
 			if (maCarte.getContainer().classList.contains("leaflet-browser-print--landscape")) {
-				setTimeout(function() {e.printMap.panBy([40, 0], { animate: false }); }, 150);
+				setTimeout(function() {e.printMap.panBy([30, 0], { animate: false }); }, 150);
 			}
 			
 			//decalage a gauche et dezoom pr print Auto Gard
