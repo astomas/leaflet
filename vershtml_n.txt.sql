@@ -2229,12 +2229,7 @@ this.importFichier = function () {
         containerInfo.dataset.modernDocked = ''true'';
         boutonInfo.button.classList.add(''modern-header-info-control'');
         boutonInfo.button.title = ''Informations'';
-        // mise en forme de l''icône : CSS dédiée, ajoutée en fin de <head> donc après nouvelle-ui-claude.css
-        // ?v= + date : le navigateur recharge toujours la dernière version du fichier (pas de cache)
-        var cssBoutonInfo = document.createElement(''link'');
-        cssBoutonInfo.rel = ''stylesheet'';
-        cssBoutonInfo.href = ''/Ressources/API_JS/modern UI/bouton-info-entete.css?v='' + Date.now();
-        document.head.appendChild(cssBoutonInfo);
+        // mise en forme du « i » : section Info / Aide de nouvelle-ui-claude.css
         headerInfoDock.innerHTML = '''';
         headerInfoDock.appendChild(containerInfo);
         // clic autour de la pastille : ouvre aussi les infos
