@@ -1,0 +1,86 @@
+/* =========================================================================
+   Bouton Info (« i ») de la barre de titre - cartes générées par vershtml_n
+   -------------------------------------------------------------------------
+   Chargé par visuEtInfo() (vershtml_n.txt.sql), après nouvelle-ui-claude.css.
+   Emplacement sur le serveur : /Ressources/API_JS/modern UI/bouton-info-entete.css
+
+   Les sélecteurs commencent par l'id #modernHeaderInfoDock : ils l'emportent
+   sur les règles par classes de nouvelle-ui-claude.css, quel que soit l'ordre
+   de chargement.
+
+   Pour changer l'aspect du bouton, modifier seulement les variables ci-dessous.
+   ========================================================================= */
+
+#modernHeaderInfoDock {
+  --info-diametre: 44px;            /* taille de la pastille (même taille que le « ? ») */
+  --info-taille-icone: 44px;        /* l'icône (rond plein avec « i ») remplit la pastille */
+  --info-fond: #fff;                /* fond de la pastille */
+  --info-couleur: blue;             /* couleur de l'icône */
+  --info-couleur-survol: #ffc98f;   /* couleur de l'icône au survol */
+  --info-couleur-actif: blue;       /* couleur quand la fenêtre d'infos est ouverte */
+}
+
+/* Écran étroit (< 1000 px) : pastille réduite */
+@media (max-width: 999px) {
+  #modernHeaderInfoDock {
+    --info-diametre: 33px;
+    --info-taille-icone: 33px;
+  }
+}
+
+/* Pastille */
+#modernHeaderInfoDock button.bouton-info {
+  width: var(--info-diametre) !important;
+  height: var(--info-diametre) !important;
+  min-width: var(--info-diametre) !important;
+  max-width: var(--info-diametre) !important;
+  line-height: var(--info-diametre) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: var(--info-fond) !important;
+  color: var(--info-couleur) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+/* Fenêtre d'infos ouverte (classe posée par info() dans vershtml_n) */
+#modernHeaderInfoDock button.bouton-info.bouton-info-actif {
+  color: var(--info-couleur-actif) !important;
+}
+
+/* Survol : placé après l'état actif pour rester visible fenêtre ouverte */
+#modernHeaderInfoDock button.bouton-info:hover {
+  background: var(--info-fond) !important;
+  color: var(--info-couleur-survol) !important;
+}
+
+/* Conteneur interne créé par easy-button : centre l'icône */
+#modernHeaderInfoDock button.bouton-info .button-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  right: 0;                         /* annule le décalage de 1px d'easy-button.css */
+}
+
+/* Icône Font Awesome (fa-info-circle) */
+#modernHeaderInfoDock button.bouton-info .fa {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: var(--info-taille-icone) !important;
+  line-height: 1 !important;
+  color: inherit !important;        /* suit la couleur de la pastille (normal, survol, actif) */
+  transform: none !important;
+}
