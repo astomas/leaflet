@@ -4,6 +4,10 @@
    Chargé par visuEtInfo() (vershtml_n.txt.sql), après nouvelle-ui-claude.css.
    Emplacement sur le serveur : /Ressources/API_JS/modern UI/bouton-info-entete.css
 
+   Même présentation que le bouton Aide (« ? ») : rond blanc, caractère orange
+   dans la police de la page. L'icône Font Awesome (rond plein) est masquée et
+   remplacée par un « i » texte.
+
    Les sélecteurs commencent par l'id #modernHeaderInfoDock : ils l'emportent
    sur les règles par classes de nouvelle-ui-claude.css, quel que soit l'ordre
    de chargement.
@@ -12,20 +16,36 @@
    ========================================================================= */
 
 #modernHeaderInfoDock {
-  --info-diametre: 44px;            /* taille de la pastille (même taille que le « ? ») */
-  --info-taille-icone: 44px;        /* l'icône (rond plein avec « i ») remplit la pastille */
+  --info-diametre: 44px;            /* taille de la pastille (comme le « ? ») */
+  --info-taille-texte: 30px;        /* taille du « i » (comme le « ? ») */
   --info-fond: #fff;                /* fond de la pastille */
-  --info-couleur: blue;             /* couleur de l'icône */
-  --info-couleur-survol: #ffc98f;   /* couleur de l'icône au survol */
-  --info-couleur-actif: blue;       /* couleur quand la fenêtre d'infos est ouverte */
+  --info-couleur: #f9b062;          /* orange du « ? » */
+  --info-couleur-survol: #ffc98f;   /* orange clair du « ? » au survol */
+  --info-couleur-actif: #f9b062;    /* couleur quand la fenêtre d'infos est ouverte */
+  --info-ecart: 12px;               /* écart ajouté aux 8px qui séparent déjà le « i » du « ? » */
 }
 
-/* Écran étroit (< 1000 px) : pastille réduite */
+/* Écran étroit (< 1000 px) : caractère réduit, comme le « ? » */
 @media (max-width: 999px) {
   #modernHeaderInfoDock {
-    --info-diametre: 33px;
-    --info-taille-icone: 33px;
+    --info-taille-texte: 22px;
   }
+}
+
+/* Écart avec le « ? » */
+#modernHeaderInfoDock {
+  margin-right: var(--info-ecart);
+}
+
+/* Conteneur Leaflet du bouton : sans cadre ni ombre (sinon carré visible
+   autour de la pastille ; celui du « ? » est masqué) */
+#modernHeaderInfoDock .leaflet-bar {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* Pastille */
@@ -34,7 +54,6 @@
   height: var(--info-diametre) !important;
   min-width: var(--info-diametre) !important;
   max-width: var(--info-diametre) !important;
-  line-height: var(--info-diametre) !important;
   margin: 0 !important;
   padding: 0 !important;
   display: flex !important;
@@ -46,6 +65,7 @@
   background: var(--info-fond) !important;
   color: var(--info-couleur) !important;
   box-shadow: none !important;
+  font-family: inherit !important;  /* un bouton ne reprend pas la police de la page par défaut */
   cursor: pointer;
 }
 
@@ -55,12 +75,12 @@
 }
 
 /* Survol : placé après l'état actif pour rester visible fenêtre ouverte */
-#modernHeaderInfoDock button.bouton-info:hover {
+#modernHeaderInfoDock:hover button.bouton-info {
   background: var(--info-fond) !important;
   color: var(--info-couleur-survol) !important;
 }
 
-/* Conteneur interne créé par easy-button : centre l'icône */
+/* Conteneur interne créé par easy-button : centre le « i » */
 #modernHeaderInfoDock button.bouton-info .button-state {
   display: flex;
   align-items: center;
@@ -70,17 +90,15 @@
   right: 0;                         /* annule le décalage de 1px d'easy-button.css */
 }
 
-/* Icône Font Awesome (fa-info-circle) */
+/* Icône Font Awesome (fa-info-circle) masquée... */
 #modernHeaderInfoDock button.bouton-info .fa {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  font-size: var(--info-taille-icone) !important;
-  line-height: 1 !important;
-  color: inherit !important;        /* suit la couleur de la pastille (normal, survol, actif) */
-  transform: none !important;
+  display: none !important;
+}
+
+/* ...remplacée par un « i » texte, mis en forme comme le « ? » */
+#modernHeaderInfoDock button.bouton-info .button-state::before {
+  content: "i";
+  font-size: var(--info-taille-texte);
+  font-weight: 900;
+  line-height: 1;
 }
