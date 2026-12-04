@@ -2213,7 +2213,7 @@ this.importFichier = function () {
         onAdd: function() {
             var boutonConteneur = L.DomUtil.create(''div'', ''button-container boutons-conteneur'');
             boutonConteneur.appendChild(boutonServiceVisu.button);
-			boutonConteneur.appendChild(boutonInfo.button);	
+			// boutonInfo est placé dans la barre de titre (modernHeaderInfoDock) : ne pas le rapatrier ici
             return boutonConteneur;
         }
     });
@@ -2221,8 +2221,22 @@ this.importFichier = function () {
     conteneurStreetView = new conteneur();
     maCarte.addControl(conteneurStreetView);
 
+    // Bouton Info dans la barre de titre, à côté du bouton Aide.
+    // On déplace tout le conteneur easy-button (comme pour l''aide) : le bouton reste lié à la carte.
     var headerInfoDock = document.getElementById(''modernHeaderInfoDock'');
-    if (headerInfoDock) headerInfoDock.style.display = ''none'';
+    if (headerInfoDock) {
+        var containerInfo = boutonInfo.button.parentNode;
+        containerInfo.dataset.modernDocked = ''true'';
+        boutonInfo.button.classList.add(''modern-header-info-control'');
+        boutonInfo.button.title = ''Informations'';
+        headerInfoDock.innerHTML = '''';
+        headerInfoDock.appendChild(containerInfo);
+        // clic autour de la pastille : ouvre aussi les infos
+        headerInfoDock.addEventListener(''click'', function(e) {
+            if (e.target.closest(''.easy-button-button'')) return;
+            boutonInfo.button.click();
+        });
+    }
 }
 	
 	this.titre = function(){
