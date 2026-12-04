@@ -2230,9 +2230,10 @@ this.importFichier = function () {
         boutonInfo.button.classList.add(''modern-header-info-control'');
         boutonInfo.button.title = ''Informations'';
         // mise en forme de l''icône : CSS dédiée, ajoutée en fin de <head> donc après nouvelle-ui-claude.css
+        // ?v= + date : le navigateur recharge toujours la dernière version du fichier (pas de cache)
         var cssBoutonInfo = document.createElement(''link'');
         cssBoutonInfo.rel = ''stylesheet'';
-        cssBoutonInfo.href = ''/Ressources/API_JS/modern UI/bouton-info-entete.css'';
+        cssBoutonInfo.href = ''/Ressources/API_JS/modern UI/bouton-info-entete.css?v='' + Date.now();
         document.head.appendChild(cssBoutonInfo);
         headerInfoDock.innerHTML = '''';
         headerInfoDock.appendChild(containerInfo);
