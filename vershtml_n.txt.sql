@@ -1249,16 +1249,6 @@ function CarteLeaflet(conteneurId) {
 			// rétablit ordre passage couches lignes dans bloc legende
 			tabCtrlLegendeObj.sort(function(a, b) { return a.originalIndex - b.originalIndex; });
 
-			// Expose les items légende groupés par couche pour injection dans la sidebar.
-			window.modernLegendeParCouche = {};
-			for (i = 0; i < tabCtrlLegendeObj.length; i++) {
-				var nomC = tabCtrlLegendeObj[i].nomCouche;
-				if (!window.modernLegendeParCouche[nomC]) {
-					window.modernLegendeParCouche[nomC] = [];
-				}
-				window.modernLegendeParCouche[nomC].push(tabCtrlLegendeObj[i]);
-			}
-
 			// Z-index décroissant pour les couches points légende au chargement initial: le 1er libellé légende sera affiché par-dessus les autres sur la carte
 			var zIndexLegPoints = 900000;
 			for (var idx = 0; idx < tabCtrlLegendeObj.length; idx++) {
@@ -1305,6 +1295,17 @@ function CarteLeaflet(conteneurId) {
 					positions.forEach(function(p, i) { tabCtrlLegendeObj[p] = entrees[i]; });
 				});
 			}) ();
+
+			// Expose les items légende groupés par couche pour injection dans la sidebar.
+			// Construit APRÈS le tri ci-dessus, sinon la sidebar reçoit l''ordre d''apparition des données.
+			window.modernLegendeParCouche = {};
+			for (i = 0; i < tabCtrlLegendeObj.length; i++) {
+				var nomC = tabCtrlLegendeObj[i].nomCouche;
+				if (!window.modernLegendeParCouche[nomC]) {
+					window.modernLegendeParCouche[nomC] = [];
+				}
+				window.modernLegendeParCouche[nomC].push(tabCtrlLegendeObj[i]);
+			}
 				
 			// legende sur 2 col si nbr elts legende > 27. Répartition egale entre 2 col gérée dans plugin legend.js
 			var nbrColonnes = (tabCtrlLegendeObj.length > 27) ? 2 : 1;
