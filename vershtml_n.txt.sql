@@ -1,19 +1,9 @@
--- FUNCTION: f.vershtml_n_new(text[], text, text, boolean, text, text)
+-- DROP FUNCTION f.vershtml_n_new(_text, text, text, bool, text, text);
 
--- DROP FUNCTION IF EXISTS f.vershtml_n_new(text[], text, text, boolean, text, text);
-
-CREATE OR REPLACE FUNCTION f.vershtml_n_new(
-	_nom_vue text[],
-	_caseacocher text DEFAULT '0'::text,
-	_titre text DEFAULT 'Carte DGAML'::text,
-	_clic_zoom_actif boolean DEFAULT true,
-	_info_id text DEFAULT 'vue_defaut'::text,
-	_rech_json text DEFAULT 'false'::text)
-    RETURNS text
-    LANGUAGE 'plpgsql'
-    COST 100
-    VOLATILE PARALLEL UNSAFE
-AS $BODY$
+CREATE OR REPLACE FUNCTION f.vershtml_n_new(_nom_vue text[], _caseacocher text DEFAULT '0'::text, _titre text DEFAULT 'Carte DGAML'::text, _clic_zoom_actif boolean DEFAULT true, _info_id text DEFAULT 'vue_defaut'::text, _rech_json text DEFAULT 'false'::text)
+ RETURNS text
+ LANGUAGE plpgsql
+AS $function$
 
 declare 
 panel_info text := (select texte_info from infos_carte where id = _info_id);
@@ -1024,7 +1014,7 @@ function CarteLeaflet(conteneurId) {
 	this.dessinerCarte = function () {	
 	
 		this.conteneurId = conteneurId;
-		this.coordCarte = [43.96, 4.13];		
+		this.coordCarte = [43.96, 4.1];		
 		this.zoomInitial = 9.6;
 		
 		maPosition = L.Permalink.getMapLocation();
@@ -1128,15 +1118,18 @@ function CarteLeaflet(conteneurId) {
 
 		// FdC N&B plus foncé pr carto surveillance réseau
 		if (valeurTitre1.includes("Surveillance du r")) {
-			var tilePane = document.querySelector(''.leaflet-tile-pane'');
-			if (tilePane && maCarte.hasLayer(cartoDB)) {
-				tilePane.style.filter = ''brightness(0.87) contrast(1.1)'';
+		  function appliquerContrasteFond() {
+			const tilePane = maCarte.getPane(''tilePane'');
+			if (tilePane) {
+			  tilePane.style.filter = maCarte.hasLayer(cartoDB)
+				? ''brightness(0.87) contrast(1.1)''
+				: '''';
 			}
-			maCarte.on(''baselayerchange'', function(e) {
-				var tp = document.querySelector(''.leaflet-tile-pane'');
-				if (!tp) return;
-				tp.style.filter = (e.name === ''CartoDB N&B'') ? ''brightness(0.87) contrast(1.1)'' : '''';
-			});
+		  }
+		  // Application à l’ouverture
+		  appliquerContrasteFond();
+		  // Réapplication après chaque changement de fond
+		  maCarte.on(''baselayerchange'', appliquerContrasteFond);
 		}
 		
 		// ctrl zoom
@@ -1297,7 +1290,6 @@ function CarteLeaflet(conteneurId) {
 			}) ();
 
 			// Expose les items légende groupés par couche pour injection dans la sidebar.
-			// Construit APRÈS le tri ci-dessus, sinon la sidebar reçoit l''ordre d''apparition des données.
 			window.modernLegendeParCouche = {};
 			for (i = 0; i < tabCtrlLegendeObj.length; i++) {
 				var nomC = tabCtrlLegendeObj[i].nomCouche;
@@ -2213,7 +2205,7 @@ this.importFichier = function () {
         onAdd: function() {
             var boutonConteneur = L.DomUtil.create(''div'', ''button-container boutons-conteneur'');
             boutonConteneur.appendChild(boutonServiceVisu.button);
-			// boutonInfo est placé dans la barre de titre (modernHeaderInfoDock) : ne pas le rapatrier ici
+			//boutonConteneur.appendChild(boutonInfo.button);	
             return boutonConteneur;
         }
     });
@@ -2221,15 +2213,16 @@ this.importFichier = function () {
     conteneurStreetView = new conteneur();
     maCarte.addControl(conteneurStreetView);
 
-    // Bouton Info dans la barre de titre, à côté du bouton Aide.
-    // On déplace tout le conteneur easy-button (comme pour l''aide) : le bouton reste lié à la carte.
     var headerInfoDock = document.getElementById(''modernHeaderInfoDock'');
-    if (headerInfoDock) {
+	    if (headerInfoDock) {
         var containerInfo = boutonInfo.button.parentNode;
         containerInfo.dataset.modernDocked = ''true'';
-        boutonInfo.button.classList.add(''modern-header-info-control'');
+        //boutonInfo.button.classList.add(''modern-header-info-control'');
+		var cssBoutonInfo = document.createElement(''link'');
+        cssBoutonInfo.rel = ''stylesheet'';
+        cssBoutonInfo.href = ''./nouvelle-ui-claude.css'';
+        document.head.appendChild(cssBoutonInfo);
         boutonInfo.button.title = ''Informations'';
-        // mise en forme du « i » : section Info / Aide de nouvelle-ui-claude.css
         headerInfoDock.innerHTML = '''';
         headerInfoDock.appendChild(containerInfo);
         // clic autour de la pastille : ouvre aussi les infos
@@ -2706,14 +2699,5 @@ function main() {
 begin
 return partieDébut || versgeojson_n (_nom_vue) || partieCodeJS;
 end;
-$BODY$;
-
-ALTER FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text)
-    OWNER TO maitrejedi;
-
-GRANT EXECUTE ON FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text) TO PUBLIC;
-
-GRANT EXECUTE ON FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text) TO maitrejedi;
-
-GRANT EXECUTE ON FUNCTION f.vershtml_n_new(text[], text, text, boolean, text, text) TO padawan;
-
+$function$
+;
