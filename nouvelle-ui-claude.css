@@ -47,18 +47,6 @@ body {
   background: linear-gradient(135deg, #007e8d 0%, #005f6b 100%) !important;
 }
 
-.modern-header::before {
-  content: "";
-  position: absolute;
-  top: 0%;
-  right: -44px;
-  width: 158px;
-  height: 100px;
-  border-radius: 50px;
-  background: rgba(255, 255, 255, .08);
-}
-
-
 .modern-header-logos,
 .modern-header-titles,
 .modern-header-actions {
@@ -106,8 +94,8 @@ body {
 .modern-header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
   white-space: nowrap;
+  margin-right: -4px;
 }
 
 .modern-header-help {
@@ -128,10 +116,6 @@ body {
   background: rgba(255, 255, 255, .22);
 }
 
-/* Classes individuelles pour cibler chaque bouton séparément */
-.modern-header-info  { /* styles spécifiques au bouton Info  */ }
-.modern-header-aide  { /* styles spécifiques au bouton Aide  */ }
-.btn-recentrer       { /* styles spécifiques au bouton Recentrer */ }
 
 .modern-main-content {
   height: 100%;
@@ -1779,77 +1763,19 @@ div[id^="GPgeocodeResultsList"] {
   top: 33px !important;             /* juste sous le champ aligné (hauteur 33px) */
 }
 
-.modern-header-aide:hover .modern-header-help-label
- {
-    color: #ffc98f;
-}
-.modern-header-aide .modern-header-help-label
- {
-    font-size: 42px;
-    font-weight: 900;
-    color: #f9b062;
-    margin-right: 6px;
-}
-
-.modern-header-help-label {
-    line-height: 1;
-}
-/*.modern-header-aide .modern-header-help-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;       
-  background: #fff;      
-  font-size: 30px;
-  font-weight: 900;
-  color: #f9b062;      
-  box-sizing: border-box;
-}*/
-.modern-header-aide:hover .modern-header-help-label {
-  color: #ffc98f;
-}
-.modern-header-aide .leaflet-control,
-.modern-header-aide .leaflet-bar,
-.modern-header-aide .easy-button-container {
-  display: none !important;
-}
-@media (max-width: 999px) {
-  .modern-header-aide .modern-header-help-label {
-    font-size: 22px;           /* moitie de 36px, +20% */
-  }
-}
-@media (max-width: 900px) {
-  /* le label etait masque en ecran etroit : on le garde puisque c'est le seul visuel */
-  .modern-header-aide .modern-header-help-label { display: inline-flex !important; }
-}
-
-/* [cd30] En-tete : les deux boutons Info et Aide sans pastille de fond,
-   directement sur le fond de la barre de titre. */
-.modern-header-actions .modern-header-info,
-.modern-header-actions .modern-header-aide {
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-}
-
-/* [cd30] Bouton Info : icone fa-info-circle centree (H+V) et occupant la
-   largeur du bouton, comme sur les cartes cd30. */
-.easy-button-button.bouton-info {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
+/* Bouton Info : centrage conservé pour EasyButton. */
+.easy-button-button.bouton-info,
 .easy-button-button.bouton-info .button-state {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.easy-button-button.bouton-info .button-state {
   width: 100%;
   height: 100%;
-  right: 0;                     /* annule le decalage 1px herite d'easy-button.css */
+  right: 0;
 }
+
 /* Bouton Info posé sur la carte, à côté du Pegman (Surveillance réseau météo),
    comme sur les cartes cd30 : icône qui remplit le bouton. */
 .boutons-conteneur .easy-button-button.bouton-info .fa {
@@ -1864,19 +1790,6 @@ div[id^="GPgeocodeResultsList"] {
 .boutons-conteneur .bouton-service-visu:has(+ .bouton-info) {
   margin-right: 3px;
 }
-.modern-header-help.modern-header-info button.bouton-info .fa {
-  display: flex;                /* le glyphe devient un item flex... */
-  align-items: center;          /* ...centre verticalement... */
-  justify-content: center;      /* ...et horizontalement */
-  font-size: 44px !important;   /* diametre du cercle -> remplit la pastille */
-  line-height: 1 !important;
-}
-@media (max-width: 999px) {
-  .modern-header-help.modern-header-info button.bouton-info .fa {
-    font-size: 33px !important;
-  }
-}
-
 .dialog-aide .aide-grille > p.text-warning {
   grid-column: 1 / -1;
   width: 100%;
@@ -1891,95 +1804,79 @@ div[id^="GPgeocodeResultsList"] {
 	min-height : 0 !important;
 }
 
-/* =========================================================================
-   Bouton Info (« i ») de la barre de titre
-   -------------------------------------------------------------------------
-   Même présentation que le bouton Aide (« ? ») 
-   ========================================================================= */
-
-#modernHeaderInfoDock {
-  --info-taille-texte: 42px;        /* taille du « i » (comme le « ? ») */
-  --info-couleur: #f9b062;          /* orange du « ? » */
-  --info-couleur-survol: #ffc98f;   /* orange clair du « ? » au survol */
-  --info-couleur-actif: #f9b062;    /* couleur quand la fenêtre d'infos est ouverte */
-  --info-ecart: 12px;               /* écart ajouté aux 8px qui séparent déjà le « i » du « ? » */
+/* ===== En-tête : deux disques verts dégradés, discrets ===== */
+.modern-header-actions .modern-header-info,
+.modern-header-actions .modern-header-aide {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none !important;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(115, 225, 160, .25), rgba(35, 145, 115, .10)) !important;
+  box-shadow: none;
 }
-
-/* Écran étroit (< 1000 px) : caractère réduit, comme le « ? » */
-@media (max-width: 999px) {
-  #modernHeaderInfoDock {
-    --info-taille-texte: 22px;
-  }
+.modern-header-actions .modern-header-info:hover,
+.modern-header-actions .modern-header-aide:hover {
+  background: linear-gradient(135deg, rgba(115, 225, 160, .34), rgba(35, 145, 115, .16)) !important;
 }
-
-/* Écart avec le « ? » */
-#modernHeaderInfoDock {
-  margin-right: var(--info-ecart);
+/* Les deux caractères gardent leur couleur orange et leur taille. */
+.modern-header-aide .modern-header-help-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  color: #f9b062;
 }
+.modern-header-aide:hover .modern-header-help-label { color: #ffc98f; }
+.modern-header-aide .leaflet-control,
+.modern-header-aide .leaflet-bar,
+.modern-header-aide .easy-button-container { display: none !important; }
 
-/* Conteneur Leaflet du bouton : sans cadre ni ombre */
+#modernHeaderInfoDock { margin-right: 10px; }
 #modernHeaderInfoDock .leaflet-bar {
   margin: 0 !important;
   padding: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
+  border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
 }
-
-/* Bouton : sans pastille, à la taille du caractère
-   (annule le rond orange de 30 px de nouvelle-ui-claude.css) */
 #modernHeaderInfoDock button.bouton-info {
   width: auto !important;
   height: auto !important;
   min-width: 0 !important;
   max-width: none !important;
-  line-height: 1 !important;
   margin: 0 !important;
   padding: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  line-height: 1 !important;
   overflow: visible !important;
-  border: none !important;
-  border-radius: 0 !important;
+  border: 0 !important;
   background: transparent !important;
-  color: var(--info-couleur) !important;
   box-shadow: none !important;
-  font-family: inherit !important;  /* un bouton ne reprend pas la police de la page par défaut */
+  color: #f9b062 !important;
   cursor: pointer;
 }
-
-/* Fenêtre d'infos ouverte (classe posée par info() dans vershtml_n) */
-#modernHeaderInfoDock button.bouton-info.bouton-info-actif {
-  color: var(--info-couleur-actif) !important;
-}
-
-/* Survol : placé après l'état actif pour rester visible fenêtre ouverte */
-#modernHeaderInfoDock:hover button.bouton-info {
-  background: transparent !important;
-  color: var(--info-couleur-survol) !important;
-}
-
-/* Conteneur interne créé par easy-button */
+#modernHeaderInfoDock:hover button.bouton-info { color: #ffc98f !important; }
 #modernHeaderInfoDock button.bouton-info .button-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: static;
-  margin-right: 5px;
+  margin: 0;
 }
-
-/* Icône Font Awesome (fa-info-circle) masquée... */
-#modernHeaderInfoDock button.bouton-info .fa {
-  display: none !important;
-}
-
-/* ...remplacée par un « i » texte, mis en forme comme le « ? » */
+#modernHeaderInfoDock button.bouton-info .fa { display: none !important; }
 #modernHeaderInfoDock button.bouton-info .button-state::before {
   content: "i";
-  font-size: var(--info-taille-texte);
+  font-size: 42px;
   font-weight: 900;
   line-height: 1;
 }
-
+@media (max-width: 999px) {
+  .modern-header-aide .modern-header-help-label,
+  #modernHeaderInfoDock button.bouton-info .button-state::before {
+    font-size: 22px;
+  }
+}
