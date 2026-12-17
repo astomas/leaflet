@@ -1066,14 +1066,17 @@ function CarteLeaflet(conteneurId) {
 				coucheAjoutee.setZIndexOffset(zIndexDynamiquePoints++);
 			} 
 			else if (coucheAjoutee.eachLayer) {
+				// groupe de points legende : reprend la priorite fixee a ouverture (zIndexLegende) pour ne pas inverser l ordre a la reactivation
+				var groupeLegende = (coucheAjoutee.zIndexLegende !== undefined);
+				var zIndexGroupe = groupeLegende ? coucheAjoutee.zIndexLegende : zIndexReactivation;
 				var contientPoints = false;
 				coucheAjoutee.eachLayer(function(enfant) {
 					if (enfant instanceof L.Marker) {
-						enfant.setZIndexOffset(zIndexReactivation);
+						enfant.setZIndexOffset(zIndexGroupe);
 						contientPoints = true;
 					}
 				});
-				if (contientPoints) {
+				if (contientPoints && !groupeLegende) {
 					zIndexReactivation += 100;
 				}
 			}
@@ -1228,6 +1231,8 @@ function CarteLeaflet(conteneurId) {
 			var zIndexLegPoints = 900000;
 			for (var idx = 0; idx < tabCtrlLegendeObj.length; idx++) {
 				if (tabCtrlLegendeObj[idx].type === "image") {
+					// memorise la priorite du groupe, reappliquee par le layeradd a chaque reactivation (sidebar, legende)
+					tabCtrlLegendeObj[idx].layers.zIndexLegende = zIndexLegPoints;
 					tabCtrlLegendeObj[idx].layers.eachLayer(function(layer) {
 						if (layer instanceof L.Marker) {
 							layer.setZIndexOffset(zIndexLegPoints);
