@@ -1,7 +1,7 @@
 ﻿L.StreetView = L.Control.extend({
 
 	tabServices: [ 	
-	['googleSV', 'StreetView', 'Street View', false, 'https://www.google.com/maps?layer=c&cbll={lat},{lon}', 'url("/leaflet/Ressources/API_JS/images/icones visu/pegman.png")', '1px solid #717D7E'],	
+	['googleSV', 'StreetView', 'Street View', false, 'https://www.google.com/maps?layer=c&cbll={lat},{lon}', 'url("/leaflet/Ressources/API_JS/images/icones visu/pegman.png")', '1px solid #717D7E', 'auto 70%'],	
 	['googlemap', 'Google Map', 'Google Maps', false, 'https://www.google.com/maps/search/?api=1&query={lat},{lon}', 'url("/leaflet/Ressources/API_JS/images/icones visu/gmap.png")', '1px solid #717D7E'],
 	['panoramax', 'Panoramax', 'Panoramax', false, 'https://api.panoramax.xyz/api/search?&bbox={lon1},{lat1},{lon2},{lat2}&limit=1', 'url("/leaflet/Ressources/API_JS/images/icones visu/panoramax.png")', '1px solid #717D7E'],
 	['Waze', 'Waze', 'Waze (livemap)', false, 'https://www.waze.com/fr/live-map/directions?to=ll.{lat}%2C{lon}', 'url("/leaflet/Ressources/API_JS/images/icones visu/waze.png")', '1px solid #717D7E'],
@@ -42,7 +42,10 @@
 		button.href = '#';
 		button.target = '_blank';
 		button.style.backgroundImage = provider[5];		
-		button.style.backgroundSize = 'contain';	
+		// 8e colonne facultative : taille de l'icône (background-size), sinon elle remplit le bouton
+		button.style.backgroundSize = provider[7] || 'contain';
+		button.style.backgroundPosition = 'center';
+		button.style.backgroundRepeat = 'no-repeat';
 		button.style.padding = '8px 8px 8px 8px';
 		button.style.border = provider[6];	
 		button.style.borderRadius = '10px';
