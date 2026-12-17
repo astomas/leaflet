@@ -1078,10 +1078,15 @@ function CarteLeaflet(conteneurId) {
 		var zIndexDynamiquePoints = 200000;
 		var zIndexReactivation = 1000000;
 		var timerArrierePlan = null;
+		// fixe la priorite d une icone et la memorise (zIndexPriorite), pour la restaurer apres un spiderfy
+		function fixerPrioritePoint(marqueur, zIndex) {
+			marqueur.zIndexPriorite = zIndex;
+			marqueur.setZIndexOffset(zIndex);
+		}
 		maCarte.on("layeradd", function(e) {
 			var coucheAjoutee = e.layer;
 			if (coucheAjoutee instanceof L.Marker) {
-				coucheAjoutee.setZIndexOffset(zIndexDynamiquePoints++);
+				fixerPrioritePoint(coucheAjoutee, zIndexDynamiquePoints++);
 			} 
 			else if (coucheAjoutee.eachLayer) {
 				// groupe de points legende : reprend la priorite fixee a ouverture (zIndexLegende) pour ne pas inverser l ordre a la reactivation
@@ -1090,7 +1095,7 @@ function CarteLeaflet(conteneurId) {
 				var contientPoints = false;
 				coucheAjoutee.eachLayer(function(enfant) {
 					if (enfant instanceof L.Marker) {
-						enfant.setZIndexOffset(zIndexGroupe);
+						fixerPrioritePoint(enfant, zIndexGroupe);
 						contientPoints = true;
 					}
 				});
@@ -1253,7 +1258,7 @@ function CarteLeaflet(conteneurId) {
 					tabCtrlLegendeObj[idx].layers.zIndexLegende = zIndexLegPoints;
 					tabCtrlLegendeObj[idx].layers.eachLayer(function(layer) {
 						if (layer instanceof L.Marker) {
-							layer.setZIndexOffset(zIndexLegPoints);
+							fixerPrioritePoint(layer, zIndexLegPoints);
 						}
 					});
 					zIndexLegPoints -= 1000;
@@ -2566,6 +2571,14 @@ this.rechercherJson = function(){
 			keepSpiderfied: true,
 			nearbyDistance: 5
 		});	
+		// au regroupement, le plugin remet le zIndexOffset des icones a 0 : on restaure leur priorite memorisee
+		function restaurerPrioritePoints(marqueursRegroupes) {
+			marqueursRegroupes.forEach(function(marqueur) {
+				if (marqueur.zIndexPriorite !== undefined) marqueur.setZIndexOffset(marqueur.zIndexPriorite);
+			});
+		}
+		omsLegende.addListener("unspiderfy", restaurerPrioritePoints);
+		omsCouches.addListener("unspiderfy", restaurerPrioritePoints);
 
 		// Ajouter les marqueurs légende à omsLegende
 		for (let i = 0; i < tabEltsMarkerLeg.length; i++) {
