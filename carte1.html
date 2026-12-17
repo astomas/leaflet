@@ -1060,6 +1060,13 @@ function CarteLeaflet(conteneurId) {
 		var zIndexDynamiquePoints = 200000;
 		var zIndexReactivation = 1000000;
 		var timerArrierePlan = null;
+		// vrai pendant un clic sur un element de legende de la sidebar (phase de capture : avant le plugin legende qui ajoute la couche)
+		var clicItemLegende = false;
+		document.addEventListener("click", function(e) {
+			if (!e.target.closest || !e.target.closest(".leaflet-legend-item-clickable")) return;
+			clicItemLegende = true;
+			setTimeout(function() { clicItemLegende = false; }, 0);
+		}, true);
 		// fixe la priorite d une icone et la memorise (zIndexPriorite), pour la restaurer apres un spiderfy
 		function fixerPrioritePoint(marqueur, zIndex) {
 			marqueur.zIndexPriorite = zIndex;
@@ -1071,8 +1078,9 @@ function CarteLeaflet(conteneurId) {
 				fixerPrioritePoint(coucheAjoutee, zIndexDynamiquePoints++);
 			} 
 			else if (coucheAjoutee.eachLayer) {
-				// groupe de points legende : reprend la priorite fixee a ouverture (zIndexLegende) pour ne pas inverser l ordre a la reactivation
-				var groupeLegende = (coucheAjoutee.zIndexLegende !== undefined);
+				// groupe de points legende rallume par l oeil de la couche : reprend la priorite fixee a ouverture (zIndexLegende) pour ne pas inverser l ordre
+				// rallume par un clic sur son element de legende : passe devant les autres (zIndexReactivation)
+				var groupeLegende = (coucheAjoutee.zIndexLegende !== undefined) && !clicItemLegende;
 				var zIndexGroupe = groupeLegende ? coucheAjoutee.zIndexLegende : zIndexReactivation;
 				var contientPoints = false;
 				coucheAjoutee.eachLayer(function(enfant) {
@@ -1236,7 +1244,7 @@ function CarteLeaflet(conteneurId) {
 			var zIndexLegPoints = 900000;
 			for (var idx = 0; idx < tabCtrlLegendeObj.length; idx++) {
 				if (tabCtrlLegendeObj[idx].type === "image") {
-					// memorise la priorite du groupe, reappliquee par le layeradd a chaque reactivation (sidebar, legende)
+					// memorise la priorite du groupe, reappliquee par le layeradd quand l oeil de la couche le rallume
 					tabCtrlLegendeObj[idx].layers.zIndexLegende = zIndexLegPoints;
 					tabCtrlLegendeObj[idx].layers.eachLayer(function(layer) {
 						if (layer instanceof L.Marker) {
