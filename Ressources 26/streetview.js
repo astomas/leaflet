@@ -46,9 +46,10 @@
 		button.style.backgroundSize = provider[7] || 'contain';
 		button.style.backgroundPosition = 'center';
 		button.style.backgroundRepeat = 'no-repeat';
-		// 9e colonne facultative : couleur de fond du bouton (blanc de leaflet.css sinon)
+		// 9e colonne facultative : couleur de fond du bouton (blanc sinon).
+		// 'important' : nouvelle-ui-claude.css impose un fond blanc en !important
 		if (provider[8])
-			button.style.backgroundColor = provider[8];
+			button.style.setProperty('background-color', provider[8], 'important');
 		button.style.padding = '8px 8px 8px 8px';
 		button.style.border = provider[6];	
 		button.style.borderRadius = '10px';
