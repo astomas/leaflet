@@ -277,6 +277,15 @@ body.is-resizing * {
 .modern-family-tools { --family-accent: var(--modern-tools); }
 .modern-family-tools .modern-family-title:hover {background: #e8f6f2; transition: background .18s ease;}
 
+.leaflet-bar:not(.detail-couches-sidebar):not(.barre-services-visu),
+.legend-container,
+.leaflet-legend:not(.detail-couches-sidebar),
+.infotitre {
+  border-radius: 5px !important;
+  border: 1px solid rgba(15, 23, 42, .12) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16) !important;
+}
+
 .modern-family-title {
   padding: 11px 12px;
   display: flex;
@@ -674,7 +683,7 @@ body.is-resizing * {
   max-height: 28px !important;
 }
 
-.leaflet-bar:not(.detail-couches-sidebar),
+.leaflet-bar:not(.detail-couches-sidebar):not(.barre-services-visu),
 .leaflet-legend:not(.detail-couches-sidebar),
 .infotitre {
   border-radius: 5px !important;
