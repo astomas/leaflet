@@ -49,6 +49,36 @@ Pièges déjà rencontrés :
   `location.origin`, pas depuis la page : sur GitHub Pages le préfixe
   `/leaflet/` serait perdu. Passer `new URL(chemin, document.baseURI).href`.
 
+## Priorité d'affichage des lignes (`vershtml_n.txt.sql`, `carte1.html`)
+
+Lignes et polygones sont dessinés sur un canvas (`preferCanvas: true`) : pas de
+z-index, la dernière entité dessinée passe au-dessus. L'ordre est fixé à
+l'ouverture par le bloc « Empilement a ouverture » (`bringToBack`) de
+`dessinerCarte`, puis modifié par chaque activation.
+
+- Toujours : icônes et étiquettes RD au-dessus des lignes ; lignes au-dessus
+  des polygones (le minuteur du `layeradd` repousse les polygones au fond après
+  chaque activation).
+- À l'ouverture :
+  - lignes des couches avec légende au-dessus de celles des couches sans
+    légende ;
+  - avec légende : ordre des entités du GeoJSON (ordre de la requête SQL),
+    catégories mélangées, la première entité de la première vue au-dessus.
+    `ordre_legende` et le tri alphabétique ne règlent que l'ordre des libellés
+    de la légende, pas celui de la carte ;
+  - sans légende : la première vue au-dessus des suivantes ; dans une vue, la
+    dernière entité au-dessus.
+- Après une activation, les lignes réactivées passent au-dessus de toutes les
+  autres :
+  - clic sur un élément de légende : ses lignes au-dessus ;
+  - œil d'une couche avec légende : éléments rallumés dans l'ordre de la
+    légende, le dernier libellé finit au-dessus et, dans une catégorie, la
+    dernière entité ; l'ordre d'ouverture n'est pas rétabli. **Comportement
+    accepté, ne pas corriger** (pour les points, l'œil rétablit l'ordre
+    d'ouverture) ;
+  - case à cocher d'une couche sans légende : la couche au-dessus, ordre
+    interne inchangé (dernière entité au-dessus).
+
 ## Menus du portail si3p0 (`menus/`)
 
 Copie partielle de la chaîne qui produit les pages d'index des thématiques
