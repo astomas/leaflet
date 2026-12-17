@@ -1043,7 +1043,12 @@ function CarteLeaflet(conteneurId) {
 			preferCanvas: true
 		});	
 
-		// couches actives a ouverture
+		// Couches actives a l ouverture : parametre _caseacocher de vershtml_n ("0" par defaut = aucune).
+		// Liste de 0/1 separes par des virgules, dans l ordre des vues (_nom_vue) : "1,0,1" affiche les couches 1 et 3.
+		// Position absente = couche masquee ; liste plus longue que le nombre de couches = ignoree en entier.
+		// Ne sert qu aux couches SANS propriete legende : pour les autres, afficherlegouverture decide.
+		// Un "1" sur une couche avec legende ajoute toute la couche en double des groupes de legende,
+		// et l oeil de la sidebar ne la masque pas.
 		var strCaseACocher = "0";
 		var tabCaseACocher = [];
 		tabCaseACocher = strCaseACocher.split(",");
