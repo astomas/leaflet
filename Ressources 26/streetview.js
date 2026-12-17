@@ -89,7 +89,8 @@
 				function(JSONRamené) {
 					if (JSONRamené.features[0]) {
 						photoPanoId = JSONRamené.features[0].id,
-						urlPanoPhotoId = 'https://api.panoramax.xyz/#background=streets&focus=pic&pic={photoPanoId}'.replace(/{photoPanoId}/, photoPanoId);	
+						// visionneuse Panoramax v4+ : parametres apres ? (et non plus apres #)
+						urlPanoPhotoId = 'https://api.panoramax.xyz/?background=streets&focus=pic&pic={photoPanoId}'.replace(/{photoPanoId}/, photoPanoId);	
 						window.open(urlPanoPhotoId, button.target);
 					}
 					else {
