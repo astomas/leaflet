@@ -58,6 +58,7 @@ body {
   background: rgba(255, 255, 255, .08);
 }
 
+
 .modern-header-logos,
 .modern-header-titles,
 .modern-header-actions {
@@ -1323,7 +1324,7 @@ body.leaflet--printing .titre {
 
 .export-dialog-btn-export {
     background: AccentColor;
-    color: AccentColorText;
+    color: color-mix(in srgb, AccentColor 1%, white);
     border: 1px solid ButtonBorder;
     font-weight: bold;
 }
@@ -1634,8 +1635,8 @@ body.leaflet--printing .titre {
 }
 
 .dialog-aide .aide-carte:has(.legende-dynamique) > img {
-  height: 74px;
-  width: 66px;
+  height: 72px;
+  width: 82px;
   max-height: 100px;
   max-width: 100px;
   margin-top: -5px;
