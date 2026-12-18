@@ -163,6 +163,11 @@
 	// vues dont les lignes gardent leur infobulle
 	var vuesInfobulleGardee = ["utvi troncon","utva troncon","utal troncon","utbe troncon","utba troncon","d30 troncon","d30 3vitinerairetype filtre","voies vertes","d30 3vitinerairetype","d30 troncon ref 3v sdm","d30 troncon ref 3v CD30","d30 troncon ref 3v autre CD30","srt segment vv"];
 	var vueCouranteInfobulle = false;
+	// couches polygones (nom de couche de la sidebar) affichees au-dessus des lignes a leur activation, au lieu d etre repoussees au fond
+	var couchesPolygoneDessus = ["Plante invasive sur accotement"];
+	function estCouchePolygoneDessus(nomCouche) {
+		return couchesPolygoneDessus.some(function(nom) { return normaliserNomVue(nom) === normaliserNomVue(nomCouche); });
+	}
 	
 	L.Icon.Default.imagePath = '/Ressources/API_JS/images/';
 
@@ -631,6 +636,8 @@ function CarteLeaflet(conteneurId) {
 	}
 
 	function traiterEltsCouche (élément, couche) {		
+		// polygone d une couche de couchesPolygoneDessus : non repousse au fond
+		if (couche instanceof L.Polygon) couche.polygoneDessus = estCouchePolygoneDessus(élément.properties.nomcouche);
 		if (vueCouranteEtiquetteRD && couche instanceof L.Polyline && !(couche instanceof L.Polygon)) {
 			couche.options.rdLabel = (élément.properties["RD "] || élément.properties["RD"] || propTrim(élément.properties, "Numero")).toString().trim();
 			couche.options.rdLabelColor = élément.properties.couleur || couche.options.color || "#888";
@@ -907,6 +914,7 @@ function CarteLeaflet(conteneurId) {
 				fill: true
 			});
 			tabEltsMPLeg.push(coucheMP);
+			coucheMP.polygoneDessus = estCouchePolygoneDessus(élément.properties.nomcouche);
 			var tooltipCourt = tableauContenuTooltip.slice(0, 2).join("<br />");			
 			coucheMP.bindPopup(contenuFinalPopup, optionsPopup).bindTooltip(tooltipCourt, { sticky: true, opacity: 0.9, className: 'tooltip-polygone' });
 		}
@@ -1098,7 +1106,7 @@ function CarteLeaflet(conteneurId) {
 					zIndexReactivation += 100;
 				}
 			}
-			// Polygones dessous			
+			// Polygones dessous, sauf couches de couchesPolygoneDessus : ajoutees en dernier, elles restent au-dessus des lignes
 			clearTimeout(timerArrierePlan);
 			timerArrierePlan = setTimeout(function() {				
 				for (var i = 0; i < tabCoucheMG.length; i++) {
@@ -1106,7 +1114,7 @@ function CarteLeaflet(conteneurId) {
 						var donnees = tabCoucheMetier[i][0];
 						if (donnees && donnees.features && donnees.features.length > 0) {
 							var isPolygon = donnees.features[0].geometry.type.includes("Polygon");						
-							if (isPolygon) {
+							if (isPolygon && !estCouchePolygoneDessus(donnees.features[0].properties.nomcouche)) {
 								tabCoucheMG[i].bringToBack();
 							}
 						}
@@ -1114,7 +1122,7 @@ function CarteLeaflet(conteneurId) {
 				}	
 				// polygones de la legende repousses sans cela pourrait repasser au-dessus des lignes apres une activation
 				for (var k = 0; k < tabEltsMPLeg.length; k++) {
-					if (maCarte.hasLayer(tabEltsMPLeg[k])) tabEltsMPLeg[k].bringToBack();
+					if (maCarte.hasLayer(tabEltsMPLeg[k]) && !tabEltsMPLeg[k].polygoneDessus) tabEltsMPLeg[k].bringToBack();
 				}
 			}, 20); 
 		});
@@ -1342,11 +1350,14 @@ function CarteLeaflet(conteneurId) {
 			}
 		}
 		
+		// polygones de couchesPolygoneDessus traites en premier : ils restent au-dessus des lignes
+		for (i=0; i < tabEltsMPLeg.length; i++) { if (tabEltsMPLeg[i].polygoneDessus) tabEltsMPLeg[i].bringToBack(); }
+		repousserCouchesSidebar(function(couche) { return estPolygone(couche) && couche.polygoneDessus; });
 		for (i=0; i < tabEltsMLSLeg.length; i++) { tabEltsMLSLeg[i].bringToBack(); }
 		repousserCouchesSidebar(function(couche) { return !estPolygone(couche); });
-		for (i=0; i < tabEltsMPLeg.length; i++) { tabEltsMPLeg[i].bringToBack(); }
-		// polygones toujours dessous
-		repousserCouchesSidebar(estPolygone);
+		for (i=0; i < tabEltsMPLeg.length; i++) { if (!tabEltsMPLeg[i].polygoneDessus) tabEltsMPLeg[i].bringToBack(); }
+		// autres polygones toujours dessous
+		repousserCouchesSidebar(function(couche) { return estPolygone(couche) && !couche.polygoneDessus; });
 
 		// gestion des fonds 		
 		const fondsVectoriels = [
